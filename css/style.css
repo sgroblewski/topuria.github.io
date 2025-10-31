@@ -1,0 +1,102 @@
+/* Global type and layout */
+:root {
+  --bg: #f7f5f2;
+  --ink: #222;
+  --accent: #7c3aed;     /* purple accent */
+  --muted: #666;
+  --radius: 14px;
+  --maxw: 980px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: Georgia, "Times New Roman", Times, serif; /* non-default serif + fallback */
+  line-height: 1.6;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  position: static; width: auto; height: auto; padding: 0.5rem 0.75rem; background: #fff; border: 2px solid var(--accent);
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #eaeaea;
+}
+.wrapper {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: 0.2px;
+}
+
+nav[aria-label="Primary"] {
+  margin-top: 0.5rem;
+}
+nav[aria-label="Primary"] ul {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0; margin: 0; list-style: none;
+}
+nav[aria-label="Primary"] a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+}
+nav[aria-label="Primary"] a[aria-current="page"],
+nav[aria-label="Primary"] a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+main { min-height: 60vh; }
+
+.page {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+/* Utility typography */
+.lead { font-size: 1.1rem; color: var(--muted); }
+.bold { font-weight: 700; }
+.small { font-size: 0.95rem; color: var(--muted); }
+.kicker { text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+
+/* Media */
+.figure { margin: 1rem 0; }
+.figure img { width: 100%; height: auto; border-radius: 12px; }
+.caption { font-size: 0.9rem; color: var(--muted); margin-top: 0.35rem; }
+
+/* Unique layout: two-column grid (use on one page to satisfy requirement) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Footer */
+footer {
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+footer a { color: var(--accent); }
